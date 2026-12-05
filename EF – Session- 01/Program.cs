@@ -136,13 +136,13 @@ namespace EF___Session__01
     //    public DbSet<Category> Categories { get; set; } = null!;
     //    #endregion
 
-            #region Requirement 3: Use SQL Server as the database provider
-            protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer(
-                "Server=.;Database=ReadMoreBooksDb;Trusted_Connection=True;TrustServerCertificate=True;");
-        }
+//            #region Requirement 3: Use SQL Server as the database provider
+//            protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+//        {
+//            optionsBuilder.UseSqlServer(
+//                "Server=.;Database=ReadMoreBooksDb;Trusted_Connection=True;TrustServerCertificate=True;");
+//        }
         
-    }
-    #endregion
-}
+//    }
+//    #endregion
+//}
