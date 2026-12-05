@@ -6,76 +6,77 @@ namespace EF___Session__01
     {
         static void Main(string[] args)
         {
-            #region Requirement 1: Console Application using Entity Framework Core
+            //#region Requirement 1: Console Application using Entity Framework Core
             //Console.WriteLine("ReadMore Books - EF Core Console Application");
             //Console.WriteLine();
-            #endregion
+            //#endregion
 
-            #region Requirement 6: Demonstrate that the database is created correctly
-            using var context = new BookstoreContext();
 
-            // 6.1 Check the connection to the database
-            Console.WriteLine($"Database: {context.Database.GetDbConnection().Database}");
-            Console.WriteLine($"Can connect: {context.Database.CanConnect()}");
-            Console.WriteLine();
+    //        #region Requirement 6: Demonstrate that the database is created correctly
+    //        using var context = new BookstoreContext();
 
-            // 6.2 Insert sample data (only once)
-            if (!context.Books.Any())
-            {
-                var category = new Category
-                {
-                    Name = "Fiction",
-                    Description = "Novels and stories",
-                    IsActive = true
-                };
+    //        // 6.1 Check the connection to the database
+    //        Console.WriteLine($"Database: {context.Database.GetDbConnection().Database}");
+    //        Console.WriteLine($"Can connect: {context.Database.CanConnect()}");
+    //        Console.WriteLine();
 
-                var author = new Author
-                {
-                    FirstName = "Naguib",
-                    LastName = "Mahfouz",
-                    Email = "n.mahfouz@email.com",
-                    DateOfBirth = new DateTime(1911, 12, 11)
-                };
+    //        // 6.2 Insert sample data (only once)
+    //        if (!context.Books.Any())
+    //        {
+    //            var category = new Category
+    //            {
+    //                Name = "Fiction",
+    //                Description = "Novels and stories",
+    //                IsActive = true
+    //            };
 
-                var book = new Book
-                {
-                    Title = "Cairo Trilogy",
-                    ISBN = "9780385264662",
-                    Price = 250m,
-                    NumberOfPages = 1313,
-                    PublicationYear = 1957,
-                    IsInStock = true,
-                    Author = author,
-                    Category = category
-                };
+    //            var author = new Author
+    //            {
+    //                FirstName = "Naguib",
+    //                LastName = "Mahfouz",
+    //                Email = "n.mahfouz@email.com",
+    //                DateOfBirth = new DateTime(1911, 12, 11)
+    //            };
 
-                context.Books.Add(book);
-                context.SaveChanges();
-            }
+    //            var book = new Book
+    //            {
+    //                Title = "Cairo Trilogy",
+    //                ISBN = "9780385264662",
+    //                Price = 250m,
+    //                NumberOfPages = 1313,
+    //                PublicationYear = 1957,
+    //                IsInStock = true,
+    //                Author = author,
+    //                Category = category
+    //            };
 
-            // 6.3 Show row counts from the database
-            Console.WriteLine("=== Row counts ===");
-            Console.WriteLine($"Books: {context.Books.Count()}");
-            Console.WriteLine($"Authors: {context.Authors.Count()}");
-            Console.WriteLine($"Categories: {context.Categories.Count()}");
-            Console.WriteLine();
+    //            context.Books.Add(book);
+    //            context.SaveChanges();
+    //        }
 
-            // 6.4 Show the tables and columns created by convention
-            Console.WriteLine("=== Tables and columns ===");
-            foreach (var entity in context.Model.GetEntityTypes())
-            {
-                Console.WriteLine($"Table: {entity.GetTableName()}");
-                foreach (var property in entity.GetProperties())
-                {
-                    string nullability = property.IsNullable ? "NULL" : "NOT NULL";
-                    string key = property.IsPrimaryKey() ? "  [PK]" : "";
-                    Console.WriteLine($"   {property.Name} ({property.GetColumnType()}) {nullability}{key}");
-                }
-                Console.WriteLine();
-            }
-            #endregion
-        }
-    }
+    //        // 6.3 Show row counts from the database
+    //        Console.WriteLine("=== Row counts ===");
+    //        Console.WriteLine($"Books: {context.Books.Count()}");
+    //        Console.WriteLine($"Authors: {context.Authors.Count()}");
+    //        Console.WriteLine($"Categories: {context.Categories.Count()}");
+    //        Console.WriteLine();
+
+    //        // 6.4 Show the tables and columns created by convention
+    //        Console.WriteLine("=== Tables and columns ===");
+    //        foreach (var entity in context.Model.GetEntityTypes())
+    //        {
+    //            Console.WriteLine($"Table: {entity.GetTableName()}");
+    //            foreach (var property in entity.GetProperties())
+    //            {
+    //                string nullability = property.IsNullable ? "NULL" : "NOT NULL";
+    //                string key = property.IsPrimaryKey() ? "  [PK]" : "";
+    //                Console.WriteLine($"   {property.Name} ({property.GetColumnType()}) {nullability}{key}");
+    //            }
+    //            Console.WriteLine();
+    //        }
+    //        #endregion
+    //    }
+    //}
 
     #region Requirement 2: Use EF Core CONVENTIONS ONLY
     // No Data Annotations and no Fluent API anywhere in this project.
