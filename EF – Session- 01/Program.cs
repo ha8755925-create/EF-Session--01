@@ -78,10 +78,13 @@ namespace EF___Session__01
     //    }
     //}
 
-    #region Requirement 2: Use EF Core CONVENTIONS ONLY
-    // No Data Annotations and no Fluent API anywhere in this project.
-    // Keys, nullability, column types and relationships are decided by EF Core conventions.
-    #endregion
+    //#region Requirement 2: Use EF Core CONVENTIONS ONLY
+    //// No Data Annotations and no Fluent API anywhere in this project.
+    //// Keys, nullability, column types and relationships are decided by EF Core conventions.
+    //#endregion
+
+
+
 
     #region Requirement 4: Entities identified from the case study
     public class Book
